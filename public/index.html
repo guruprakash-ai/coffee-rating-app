@@ -1,0 +1,431 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coffee Rating App</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            color: white;
+
+            background:
+                radial-gradient(circle at 15% 20%, #70472e 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, #56351f 0%, transparent 35%),
+                linear-gradient(135deg, #120e0b, #24170f, #100c09);
+
+            overflow-x: hidden;
+        }
+
+        /* Background glow */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        body::before {
+            background: #d69a55;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #a85d30;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        /* Header */
+
+        header {
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            color: #f3c17b;
+        }
+
+        .badge {
+            padding: 9px 18px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            font-size: 12px;
+            color: #e7c69e;
+        }
+
+        /* Hero section */
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 55px);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #e6b56e;
+        }
+
+        .hero p {
+            color: #c4b6a8;
+            font-size: 14px;
+        }
+
+        .hero-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        /* Coffee Grid */
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            padding-bottom: 70px;
+        }
+
+        .section-title {
+            margin: 25px 0;
+            font-size: 19px;
+            font-weight: 500;
+            color: #e8d1b7;
+        }
+
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        /* Glass Cards */
+
+        .card {
+            padding: 28px 20px;
+            text-align: center;
+
+            background: rgba(255,255,255,0.07);
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            border-radius: 22px;
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+
+            transition: 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+
+            background: rgba(255,255,255,0.12);
+
+            border-color: rgba(230,181,110,0.6);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .coffee-icon {
+            width: 85px;
+            height: 85px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: auto auto 20px;
+
+            font-size: 43px;
+
+            border-radius: 50%;
+
+            background: rgba(230,181,110,0.12);
+
+            border: 1px solid rgba(230,181,110,0.3);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #fff2df;
+        }
+
+        .card .description {
+            color: #b9aa9c;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .votes {
+            font-size: 14px;
+            color: #e8b96f;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Vote Button */
+
+        button {
+            width: 100%;
+            padding: 12px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #e6b56e, #b87939);
+
+            color: #21150c;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.04);
+
+            box-shadow: 0 5px 20px rgba(230,181,110,0.3);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Message */
+
+        #message {
+            text-align: center;
+            margin-top: 25px;
+            color: #e6b56e;
+            font-size: 14px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #938477;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 22px 5%;
+            }
+
+            .hero {
+                padding-top: 35px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">☕ Coffee House</div>
+
+        <div class="badge">COMMUNITY RATINGS</div>
+
+    </header>
+
+
+    <section class="hero">
+
+        <div class="hero-icon">☕</div>
+
+        <h1>Find Your <span>Perfect Brew</span></h1>
+
+        <p>
+            Every coffee has a story. Vote for the one you love.
+        </p>
+
+    </section>
+
+
+    <main class="container">
+
+        <h2 class="section-title">Explore Coffee Collection</h2>
+
+        <div class="coffee-grid" id="coffeeList">
+
+            Loading coffee collection...
+
+        </div>
+
+        <p id="message"></p>
+
+    </main>
+
+
+    <footer>
+
+        Made with ☕ & passion | Coffee Rating Application
+
+    </footer>
+
+
+    <script>
+
+        // GET COFFEE LIST
+
+        async function loadCoffees() {
+
+            const container = document.getElementById("coffeeList");
+
+            try {
+
+                const response = await fetch("/api/coffees");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load coffees");
+                }
+
+                const coffees = await response.json();
+
+                container.innerHTML = "";
+
+                coffees.forEach(coffee => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "card";
+
+                    const icon = document.createElement("div");
+                    icon.className = "coffee-icon";
+                    icon.textContent = "☕";
+
+                    const title = document.createElement("h2");
+                    title.textContent = coffee.name;
+
+                    const description = document.createElement("p");
+                    description.className = "description";
+                    description.textContent = "Discover your favourite coffee.";
+
+                    const votes = document.createElement("p");
+                    votes.className = "votes";
+                    votes.textContent = "★ " + coffee.votes + " Total Votes";
+
+                    const button = document.createElement("button");
+                    button.textContent = "Vote Now";
+
+                    button.addEventListener("click", () => {
+                        vote(coffee.id, button);
+                    });
+
+                    card.append(icon, title, description, votes, button);
+
+                    container.appendChild(card);
+
+                });
+
+            }
+
+            catch(error) {
+
+                container.textContent = error.message;
+
+            }
+
+        }
+
+
+        // POST VOTE
+
+        async function vote(id, button) {
+
+            const message = document.getElementById("message");
+
+            button.disabled = true;
+
+            try {
+
+                const response = await fetch("/api/vote/" + id, {
+                    method: "POST"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message);
+                }
+
+                message.textContent = "✓ " + data.message;
+
+                await loadCoffees();
+
+            }
+
+            catch(error) {
+
+                message.textContent = error.message;
+
+                button.disabled = false;
+
+            }
+
+        }
+
+
+        // INITIAL LOAD
+
+        loadCoffees();
+
+    </script>
+
+</body>
+
+</html>
+```
